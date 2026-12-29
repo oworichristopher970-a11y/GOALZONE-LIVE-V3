@@ -21,13 +21,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Extract Android project
         run: |
           unzip -q "GOALZONE-LIVE-V3-Android.zip" -d extracted
-          test -d extracted/goalzone_live_android
+          test -f extracted/goalzone_live_android/settings.gradle
+          test -f extracted/goalzone_live_android/app/build.gradle
 
       - name: Build debug APK
         working-directory: extracted/goalzone_live_android
@@ -39,3 +42,4 @@ jobs:
           name: GOALZONE-LIVE-V3-APK
           path: extracted/goalzone_live_android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+
